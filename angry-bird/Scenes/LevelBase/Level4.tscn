@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://yokpj7nfjefa"]
+
+[ext_resource type="PackedScene" uid="uid://cqf0hcdpndbet" path="res://Scenes/LevelBase/level_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://d2nyujoii5bim" path="res://Scenes/Cup/Cup.tscn" id="2_cup"]
+[ext_resource type="PackedScene" uid="uid://wtrkqooq05gc" path="res://Scenes/Block/Block.tscn" id="3_block"]
+
+[node name="Level4" unique_id=116590138 instance=ExtResource("1_base")]
+
+[node name="Cup" parent="." index="4" unique_id=997257635 instance=ExtResource("2_cup")]
+position = Vector2(1229, 984)
+
+[node name="Cup2" parent="." index="5" unique_id=707905584 instance=ExtResource("2_cup")]
+position = Vector2(1643, 706)
+
+[node name="Cup3" parent="." index="6" unique_id=1301958121 instance=ExtResource("2_cup")]
+position = Vector2(1350, 400)
+
+[node name="Block" parent="." index="7" unique_id=94129228 instance=ExtResource("3_block")]
+position = Vector2(1113, 596)
+rotation = -0.8063421
+
+[node name="Block2" parent="." index="8" unique_id=1307659608 instance=ExtResource("3_block")]
+position = Vector2(1392, 749)
+rotation = 0.55152404
+
+[node name="Block3" parent="." index="9" unique_id=626357368 instance=ExtResource("3_block")]
+position = Vector2(1658, 170)
+rotation = 0.12740904

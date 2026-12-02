@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://djb8o8co4l8qt"]
+
+[ext_resource type="LabelSettings" uid="uid://cyqts054dklvr" path="res://Resources/LightLabel64.tres" id="1_mb7aw"]
+[ext_resource type="Script" uid="uid://bky3qdidlgpql" path="res://Scenes/GameUi/GameUi.gd" id="1_tt7lr"]
+[ext_resource type="LabelSettings" uid="uid://c4e38j84ijbs2" path="res://Resources/LightBlueLabel142.tres" id="2_anb74"]
+[ext_resource type="FontFile" uid="uid://c2kwf3sl5vqiq" path="res://Assets/fonts/LuckiestGuy-Regular.ttf" id="3_anolp"]
+[ext_resource type="AudioStream" uid="uid://2muefxkr3yrq" path="res://Assets/audio/jazzyfrenchy.mp3" id="5_5hvfd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tt7lr"]
+font = ExtResource("3_anolp")
+font_size = 96
+font_color = Color(0.9999991, 0.5780805, 0.8120433, 1)
+outline_size = 8
+outline_color = Color(0.3566208, 2.5629624e-06, 0.2370598, 1)
+
+[node name="GameUi" type="Control" unique_id=482619382]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_tt7lr")
+
+[node name="MC" type="MarginContainer" parent="." unique_id=1018417918]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+
+[node name="VB" type="VBoxContainer" parent="MC" unique_id=1114566137]
+layout_mode = 2
+
+[node name="Level" type="Label" parent="MC/VB" unique_id=566967905]
+layout_mode = 2
+text = "Level 00"
+label_settings = ExtResource("1_mb7aw")
+
+[node name="AttemptsLevel" type="Label" parent="MC/VB" unique_id=1407636788]
+layout_mode = 2
+text = "Attempts 00"
+label_settings = ExtResource("1_mb7aw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=588295779]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1862586597]
+layout_mode = 2
+text = "Level Completed"
+label_settings = ExtResource("2_anb74")
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=789402676]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Press Esc"
+label_settings = SubResource("LabelSettings_tt7lr")
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=132770393]
+stream = ExtResource("5_5hvfd")
+parameters/looping = true

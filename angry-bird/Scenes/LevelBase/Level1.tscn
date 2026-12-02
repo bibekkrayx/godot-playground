@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dbyi58pph2m4v"]
+
+[ext_resource type="PackedScene" uid="uid://cqf0hcdpndbet" path="res://Scenes/LevelBase/level_base.tscn" id="1_i6yup"]
+[ext_resource type="PackedScene" uid="uid://d2nyujoii5bim" path="res://Scenes/Cup/Cup.tscn" id="2_fb302"]
+
+[node name="Level1" unique_id=1623117141 instance=ExtResource("1_i6yup")]
+
+[node name="Cup" parent="." index="4" unique_id=2061855823 instance=ExtResource("2_fb302")]
+position = Vector2(675, 971)

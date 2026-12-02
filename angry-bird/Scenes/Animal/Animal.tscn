@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://d1130jr10w407"]
+
+[ext_resource type="Texture2D" uid="uid://cbo1c6fxnbonn" path="res://Assets/player/parrot.png" id="1_lib84"]
+[ext_resource type="Script" uid="uid://e86okoaogjw2" path="res://Scenes/Animal/Animal.gd" id="1_oryip"]
+[ext_resource type="AudioStream" uid="uid://d2frb0fu7lond" path="res://Assets/audio/kick_wood.ogg" id="2_oryip"]
+[ext_resource type="AudioStream" uid="uid://b1el7jqx5lpw1" path="res://Assets/audio/catapult.ogg" id="3_x85cc"]
+[ext_resource type="AudioStream" uid="uid://bjefj3ev3u4pv" path="res://Assets/audio/stretch2.ogg" id="4_5swx0"]
+[ext_resource type="Texture2D" uid="uid://cp60w166lf4t8" path="res://Assets/items/arrow.png" id="6_x85cc"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_x85cc"]
+bounce = 0.25
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ca654"]
+radius = 39.012817
+
+[node name="Animal" type="RigidBody2D" unique_id=1683759687]
+input_pickable = true
+physics_material_override = SubResource("PhysicsMaterial_x85cc")
+freeze = true
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_oryip")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=733768211]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_lib84")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=796700610]
+shape = SubResource("CircleShape2D_ca654")
+
+[node name="KickSound" type="AudioStreamPlayer2D" parent="." unique_id=437380619]
+stream = ExtResource("2_oryip")
+
+[node name="LaunchSound" type="AudioStreamPlayer2D" parent="." unique_id=1528633128]
+stream = ExtResource("3_x85cc")
+
+[node name="StretchSound" type="AudioStreamPlayer2D" parent="." unique_id=85264572]
+stream = ExtResource("4_5swx0")
+
+[node name="Arrow" type="Sprite2D" parent="." unique_id=405370675]
+visible = false
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("6_x85cc")
+offset = Vector2(150, 0)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="sleeping_state_changed" from="." to="." method="_on_sleeping_state_changed"]

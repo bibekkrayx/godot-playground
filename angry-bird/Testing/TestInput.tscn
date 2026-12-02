@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dt14v5t5qwq4h"]
+
+[ext_resource type="Texture2D" uid="uid://cbo1c6fxnbonn" path="res://Assets/player/parrot.png" id="1_bndjy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ca654"]
+radius = 65.0
+
+[node name="TestInput" type="Node" unique_id=884160054]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1972943608]
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=412414742]
+position = Vector2(1625, 288)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_bndjy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=574347360]
+position = Vector2(1625, 288)
+shape = SubResource("CircleShape2D_ca654")
+
+[node name="Red" type="ColorRect" parent="." unique_id=1447898890]
+offset_left = 347.0
+offset_top = 239.0
+offset_right = 784.0
+offset_bottom = 665.0
+color = Color(0.90292007, 0, 0.1902, 1)
+
+[node name="Green" type="ColorRect" parent="Red" unique_id=198408420]
+layout_mode = 0
+offset_left = 218.0
+offset_top = 155.0
+offset_right = 655.0
+offset_bottom = 578.0
+color = Color(0.15670758, 0.5183006, 0.24257961, 1)
+
+[node name="Blue" type="ColorRect" parent="." unique_id=811285809]
+offset_left = 396.0
+offset_top = 623.0
+offset_right = 730.0
+offset_bottom = 938.0
+color = Color(0.11187982, 0.47679287, 0.8778843, 1)

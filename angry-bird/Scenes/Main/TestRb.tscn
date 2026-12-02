@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://fahwnd1uu4hp"]
+
+[ext_resource type="Texture2D" uid="uid://bdrxktgb7f3f8" path="res://Assets/env/elementWood015.png" id="1_xevuf"]
+[ext_resource type="Texture2D" uid="uid://cbo1c6fxnbonn" path="res://Assets/player/parrot.png" id="2_vb7sp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ca654"]
+size = Vector2(1174, 57)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rusas"]
+friction = 0.92
+bounce = 0.7
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ca654"]
+radius = 38.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vb7sp"]
+
+[node name="TestRb" type="Node" unique_id=890277151]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1861187966]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=206363515]
+position = Vector2(570, 646)
+scale = Vector2(5.3454547, 1)
+texture = ExtResource("1_xevuf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1554640581]
+position = Vector2(564, 635)
+shape = SubResource("RectangleShape2D_ca654")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1771708358]
+physics_material_override = SubResource("PhysicsMaterial_rusas")
+gravity_scale = 9.05
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=1027267301]
+position = Vector2(482.4, 199.55)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_vb7sp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=2068287323]
+position = Vector2(482.4, 199.55)
+shape = SubResource("CircleShape2D_ca654")
+
+[node name="RigidBody2D2" type="RigidBody2D" parent="." unique_id=474063350]
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D2" unique_id=1010865912]
+position = Vector2(350.4, 97.54999)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_vb7sp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D2" unique_id=294500919]
+position = Vector2(350.4, 97.54999)
+shape = SubResource("CircleShape2D_ca654")
+
+[node name="RigidBody2D3" type="RigidBody2D" parent="." unique_id=916364352]
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D3" unique_id=649247642]
+position = Vector2(593.4, 120.55)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_vb7sp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D3" unique_id=1413331314]
+position = Vector2(593, 122)
+shape = SubResource("CircleShape2D_ca654")
+
+[node name="RigidBody2D4" type="RigidBody2D" parent="." unique_id=596734681]
+position = Vector2(151, 162)
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D4" unique_id=1713963283]
+position = Vector2(423, 341)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_vb7sp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D4" unique_id=599573855]
+position = Vector2(422, 341)
+shape = SubResource("CircleShape2D_ca654")
+
+[node name="RigidBody2D5" type="RigidBody2D" parent="." unique_id=1736224500]
+position = Vector2(89, 53)
+physics_material_override = SubResource("PhysicsMaterial_vb7sp")
+gravity_scale = 2.61
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D5" unique_id=1298475065]
+position = Vector2(451, 215)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_vb7sp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D5" unique_id=1222249052]
+position = Vector2(450, 216)
+shape = SubResource("CircleShape2D_ca654")

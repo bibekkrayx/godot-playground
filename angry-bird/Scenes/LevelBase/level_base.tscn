@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cqf0hcdpndbet"]
+
+[ext_resource type="Texture2D" uid="uid://rqkutpm4d6tu" path="res://Assets/scene/colored_castle.png" id="1_fe7a1"]
+[ext_resource type="Script" uid="uid://cviws44g0vnrj" path="res://Scenes/LevelBase/LevelBase.gd" id="1_fu0cx"]
+[ext_resource type="PackedScene" uid="uid://b4oddxhnskwuw" path="res://Scenes/Water/Water.tscn" id="3_2wk6i"]
+[ext_resource type="PackedScene" uid="uid://djb8o8co4l8qt" path="res://Scenes/GameUi/GameUi.tscn" id="5_kkf17"]
+
+[node name="LevelBase" type="Node" unique_id=1623117141]
+script = ExtResource("1_fu0cx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1623619488]
+position = Vector2(-35, -29.999985)
+scale = Vector2(2.336914, 1.5434147)
+texture = ExtResource("1_fe7a1")
+centered = false
+
+[node name="Water" parent="." unique_id=959363167 instance=ExtResource("3_2wk6i")]
+position = Vector2(1163, 1158)
+
+[node name="Start" type="Marker2D" parent="." unique_id=1678377808]
+position = Vector2(208, 737)
+
+[node name="GameUi" parent="." unique_id=482619382 instance=ExtResource("5_kkf17")]
