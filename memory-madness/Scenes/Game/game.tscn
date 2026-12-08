@@ -1,0 +1,215 @@
+[gd_scene format=3 uid="uid://bwliesedvreqm"]
+
+[ext_resource type="Script" uid="uid://cxcqq1fjksdwy" path="res://Scenes/Game/game.gd" id="1_flgk0"]
+[ext_resource type="LabelSettings" uid="uid://1gyuau555l3j" path="res://Resources/label_white_24.tres" id="2_flgk0"]
+[ext_resource type="Texture2D" uid="uid://c5sg10ux4bnqk" path="res://Assets/ui/blue_button00.png" id="3_vifcx"]
+[ext_resource type="Texture2D" uid="uid://x2c11ohulhnx" path="res://Assets/ui/green_button00.png" id="4_xfil1"]
+[ext_resource type="Texture2D" uid="uid://cn5gjhrhrgcaa" path="res://Assets/ui/yellow_button00.png" id="5_huoen"]
+[ext_resource type="PackedScene" uid="uid://bea0ujlcd8mv7" path="res://Scenes/Scorer/scorer.tscn" id="6_scorer"]
+
+[ext_resource type="LabelSettings" path="res://Resources/label_white_48.tres" id="7_title"]
+[ext_resource type="FontFile" path="res://Assets/fonts/LuckiestGuy-Regular.ttf" id="8_font"]
+[ext_resource type="AudioStream" path="res://Assets/sounds/bgm_action_4.mp3" id="9_music"]
+[ext_resource type="AudioStream" path="res://Assets/sounds/sfx_sounds_impact1.wav" id="10_reveal"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_results"]
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+bg_color = Color(0.11, 0.19, 0.31, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_left = 20
+corner_radius_bottom_right = 20
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_button"]
+texture = ExtResource("3_vifcx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_hover"]
+texture = ExtResource("5_huoen")
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_pressed"]
+texture = ExtResource("4_xfil1")
+
+[sub_resource type="Theme" id="Theme_results"]
+default_font = ExtResource("8_font")
+default_font_size = 24
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(0.11, 0.19, 0.31, 1)
+Button/colors/font_pressed_color = Color(0.11, 0.19, 0.31, 1)
+Button/styles/normal = SubResource("StyleBox_button")
+Button/styles/hover = SubResource("StyleBox_hover")
+Button/styles/pressed = SubResource("StyleBox_pressed")
+
+[node name="Game" type="Control" unique_id=1010441084]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_flgk0")
+
+[node name="Scorer" parent="." instance=ExtResource("6_scorer")]
+
+[node name="HB" type="HBoxContainer" parent="." unique_id=255262873]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Spacer" type="Control" parent="HB" unique_id=55274449]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GridContainer" type="GridContainer" parent="HB" unique_id=563286072]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+columns = 4
+
+[node name="Spacer2" type="Control" parent="HB" unique_id=2114951444]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HB" unique_id=1650845418]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="HBMoves" type="HBoxContainer" parent="HB/VBoxContainer" unique_id=2073065263]
+layout_mode = 2
+
+[node name="MoveLabel" type="Label" parent="HB/VBoxContainer/HBMoves" unique_id=814856085]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Moves"
+label_settings = ExtResource("2_flgk0")
+
+[node name="MoveScoreLabel" type="Label" parent="HB/VBoxContainer/HBMoves" unique_id=1457945055]
+layout_mode = 2
+text = "0"
+label_settings = ExtResource("2_flgk0")
+
+[node name="HBPair" type="HBoxContainer" parent="HB/VBoxContainer" unique_id=1904549245]
+layout_mode = 2
+
+[node name="PairsLabel" type="Label" parent="HB/VBoxContainer/HBPair" unique_id=1326864146]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Pairs"
+label_settings = ExtResource("2_flgk0")
+
+[node name="PairScoreLabel" type="Label" parent="HB/VBoxContainer/HBPair" unique_id=1137377363]
+layout_mode = 2
+text = "0/0"
+label_settings = ExtResource("2_flgk0")
+
+[node name="Control" type="Control" parent="HB/VBoxContainer" unique_id=1311721890]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_vertical = 2
+
+[node name="ExitButton" type="TextureButton" parent="HB/VBoxContainer" unique_id=656268581]
+layout_mode = 2
+texture_normal = ExtResource("3_vifcx")
+texture_pressed = ExtResource("4_xfil1")
+texture_hover = ExtResource("5_huoen")
+
+[node name="Label" type="Label" parent="HB/VBoxContainer/ExitButton" unique_id=577833330]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "EXIT"
+label_settings = ExtResource("2_flgk0")
+
+[node name="Spacer3" type="Control" parent="HB" unique_id=551440060]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Results" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.07, 0.14, 0.65)
+theme = SubResource("Theme_results")
+
+[node name="Center" type="CenterContainer" parent="Results"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Results/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_results")
+
+[node name="Content" type="VBoxContainer" parent="Results/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Results/Center/Panel/Content"]
+layout_mode = 2
+text = "Game Over"
+label_settings = ExtResource("7_title")
+horizontal_alignment = 1
+
+[node name="FinalMoves" type="Label" parent="Results/Center/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+label_settings = ExtResource("2_flgk0")
+horizontal_alignment = 1
+
+[node name="FinalPairs" type="Label" parent="Results/Center/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+label_settings = ExtResource("2_flgk0")
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="Results/Center/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ReplayButton" type="Button" parent="Results/Center/Panel/Content/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(168, 52)
+text = "Play Again"
+
+[node name="LevelSelectButton" type="Button" parent="Results/Center/Panel/Content/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(168, 52)
+text = "Level Select"
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_music")
+volume_db = -18.0
+
+[node name="RevealSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_reveal")
+volume_db = -9.0
+
+[node name="ResultSound" type="AudioStreamPlayer" parent="."]
+volume_db = -5.0
+
+[connection signal="pressed" from="HB/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="Results/Center/Panel/Content/Actions/ReplayButton" to="." method="_on_replay_button_pressed"]
+[connection signal="pressed" from="Results/Center/Panel/Content/Actions/LevelSelectButton" to="." method="_on_exit_button_pressed"]
